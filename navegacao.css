@@ -1,0 +1,55 @@
+nav {
+  flex-wrap: wrap;
+}
+
+nav a {
+  touch-action: manipulation;
+}
+
+#paginas {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+#paginas > section {
+  scroll-margin-top: 4rem;
+}
+
+#paginas > section[hidden] {
+  display: none;
+}
+
+/* Os links continuam acessíveis se o script de navegação falhar. */
+@supports selector(:has(*)) {
+  #paginas:not([data-navegacao]):not(:has(> section:target)) > section:not(:first-child),
+  #paginas:not([data-navegacao]):has(> section:target) > section:not(:target) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entra-direita,
+  .entra-esquerda {
+    animation: passar-pagina 240ms ease-out;
+  }
+
+  .entra-direita {
+    --deslocamento-pagina: min(8vw, 3rem);
+  }
+
+  .entra-esquerda {
+    --deslocamento-pagina: max(-8vw, -3rem);
+  }
+}
+
+@keyframes passar-pagina {
+  from {
+    opacity: .72;
+    transform: translateX(var(--deslocamento-pagina));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

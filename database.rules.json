@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presencas": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['nome', 'status', 'ts', 'atualizadoEm'])",
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length <= 30 && !newData.val().matches(/[\u0000-\u001f\u007f]/) && newData.val().matches(/[^ \u00a0\u1680\u2000-\u200a\u202f\u205f\u3000\ufeff]/)"
+        },
+        "status": {
+          ".validate": "newData.val() === 'vou' || newData.val() === 'talvez' || newData.val() === 'nao'"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+        },
+        "atualizadoEm": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
