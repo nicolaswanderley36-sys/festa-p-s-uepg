@@ -1,0 +1,440 @@
+@font-face {
+  font-family: Anton;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fontes/anton-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Manrope;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fontes/manrope-latin.woff2") format("woff2");
+}
+
+:root {
+  --grafite: #141416;
+  --painel: #1f1f23;
+  --linha: #34343a;
+  --ambar: #ffb020;
+  --brasa: #e5361d;
+  --texto: #f5efe8;
+  --suave: #b9b2a8;
+  --grad: linear-gradient(160deg, var(--ambar) 0%, var(--brasa) 100%);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--grafite);
+  color: var(--texto);
+  font-family: Manrope, system-ui, sans-serif;
+  line-height: 1.55;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  background: var(--grafite);
+  border-bottom: 1px solid var(--linha);
+}
+nav a {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--suave);
+}
+nav a.ativo {
+  background: var(--grad);
+  color: var(--grafite);
+}
+nav a:focus-visible {
+  outline: 2px solid var(--ambar);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--painel);
+  color: var(--texto);
+  padding: 2.2rem 1.2rem 2rem;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 60%;
+  z-index: -2;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 12, 14, 0.82) 0%,
+    rgba(12, 12, 14, 0.5) 35%,
+    rgba(12, 12, 14, 0) 62%,
+    rgba(20, 20, 22, 0.85) 100%
+  );
+}
+.hero .sub {
+  font-weight: 800;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  margin: 0 0 0.4rem;
+}
+.hero h1 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(4rem, 22vw, 8.5rem);
+  line-height: 0.88;
+  margin: 0;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.hero .data {
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(2rem, 10vw, 4rem);
+  line-height: 1;
+  margin: 0.8rem 0 0.2rem;
+}
+.hero .falta {
+  font-weight: 800;
+  margin: 0;
+}
+.conteudo {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.2rem 4rem;
+}
+.bloco {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.bloco h2 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.9rem;
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bloco p,
+.bloco ul {
+  margin: 0.3rem 0;
+}
+.bloco ul {
+  padding-left: 1.1rem;
+}
+.aviso18 {
+  margin-top: 1.2rem;
+  padding: 0.8rem 1rem;
+  border-left: 5px solid var(--brasa);
+  background: var(--painel);
+  font-weight: 600;
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--painel);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.7rem 0.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 12, 0.75) 0%,
+    rgba(10, 10, 12, 0) 45%
+  );
+}
+.tile b {
+  position: relative;
+  z-index: 1;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+form {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+}
+input[type="text"] {
+  font: inherit;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--linha);
+  background: var(--painel);
+  color: var(--texto);
+  width: 100%;
+}
+input:focus-visible {
+  outline: 2px solid var(--ambar);
+}
+.opcoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.opcoes label {
+  cursor: pointer;
+}
+.opcoes input {
+  position: absolute;
+  opacity: 0;
+}
+.opcoes span {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  font-weight: 600;
+}
+.opcoes input:checked + span {
+  background: var(--grad);
+  color: var(--grafite);
+  border-color: transparent;
+}
+.opcoes input:focus-visible + span {
+  outline: 2px solid var(--ambar);
+  outline-offset: 2px;
+}
+.btn {
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.85rem;
+  background: var(--grad);
+  color: var(--grafite);
+  cursor: pointer;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+#aviso {
+  min-height: 1.4rem;
+  color: var(--ambar);
+  font-weight: 600;
+}
+.pano {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  margin: 0.5rem 0 0.8rem;
+  background: var(--painel);
+}
+.pano.larga {
+  aspect-ratio: 21/9;
+  object-position: 50% 38%;
+}
+.banner {
+  position: relative;
+  height: 9rem;
+  margin: -1.5rem -1.2rem 1rem;
+  overflow: hidden;
+  background: var(--painel);
+}
+.banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 22, 0.15),
+    rgba(20, 20, 22, 0.95)
+  );
+}
+.frota {
+  position: relative;
+  margin: 0.6rem 0 0.4rem;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--painel);
+}
+.frota img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.frota::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 12, 0.75) 0%,
+    rgba(10, 10, 12, 0) 45%
+  );
+}
+.frota figcaption {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.7rem;
+  z-index: 1;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.bloco .nota {
+  font-size: 0.85rem;
+  color: var(--suave);
+  margin: 0.2rem 0 0;
+}
+.tile.larga {
+  grid-column: 1/-1;
+  aspect-ratio: 21/9;
+}
+
+/* Recortes das imagens por seção. */
+.tile.churrasco img {
+  object-position: 55% 55%;
+}
+.tile.bebida img {
+  object-position: 50% 60%;
+}
+.tile.sinuca img {
+  object-position: 40% 60%;
+}
+.tile.juarez img {
+  object-position: 62% 45%;
+}
+.pano.trilha {
+  object-position: 50% 50%;
+}
+
+#participantes .total {
+  font-weight: 800;
+  margin: 1rem 0 0.2rem;
+}
+#lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#lista li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+#lista li > :first-child {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#lista li:last-child {
+  border-bottom: 0;
+}
+.presenca-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+}
+.presenca-status.vou {
+  color: var(--ambar);
+}
+.presenca-status.talvez {
+  color: #888888;
+}
+.presenca-status.nao {
+  color: #ef4444;
+}
+.presenca-status svg {
+  width: 1em;
+  height: 1em;
+}
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.presenca-entrada {
+  animation: entrada-presenca 320ms ease-out both;
+}
+.presenca-vip-entrada {
+  animation: entrada-vip 650ms ease-out both;
+}
+@keyframes entrada-presenca {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes entrada-vip {
+  0% {
+    opacity: 0;
+    transform: translateY(0.4rem);
+    background-color: rgb(255 176 32 / 18%);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presenca-entrada,
+  .presenca-vip-entrada {
+    animation: none;
+  }
+}
